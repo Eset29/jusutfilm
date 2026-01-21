@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>Kayıt Ol</title>
+    <style>
+        body {
+              background-image: url("../static/images/d0ddc00e98d229c27fa44446e2b1b52a.jpg");
+              background-repeat: no-repeat;
+              background-size: 100% 110%;
+}
+    </style>
+</head>
+<body>
+    <div class="login-wrap">
+        <div class="login-html">
+            <h1>Kayıt Ol</h1>
+            <form method="POST" action="{{ url_for('register') }}" class="login-form">
+                <div class="group">
+                    <label for="username" class="label">Kullanıcı Adı:</label>
+                    <input type="text" name="username" class="input" placeholder="Kullanıcı Adı" required>
+                </div>
+                <div class="group">
+                    <label for="email" class="label">E-posta:</label>
+                    <input type="email" name="email" class="input" placeholder="E-posta" required>
+                </div>
+                <div class="group">
+                    <label for="first_name" class="label">İsim:</label>
+                    <input type="text" name="first_name" class="input" placeholder="İsim" required>
+                </div>
+                <div class="group">
+                    <label for="last_name" class="label">Soyisim:</label>
+                    <input type="text" name="last_name" class="input" placeholder="Soyisim" required>
+                </div>
+                <div class="group">
+                    <label for="password" class="label">Şifre:</label>
+                    <input type="password" name="password" class="input" placeholder="Şifre" required>
+                </div>
+                <div class="group">
+                    <label for="confirm_password" class="label">Şifre Onayı:</label>
+                    <input type="password" name="confirm_password" class="input" placeholder="Şifre Onayı" required>
+                </div>
+                <div class="group">
+                    <button type="submit" class="button">Kayıt Ol</button>
+                </div>
+            </form>
+            <p>Zaten bir hesabınız var mı? <a href="{{ url_for('login') }}">Giriş Yap</a></p>
+        </div>
+    </div>
+</body>
+</html>

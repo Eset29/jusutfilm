@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Film ve Kitap Arama</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <a href="{{ url_for('home') }}">
+                    <img src="../static/Sinema, Film Yapım - Logo.png" alt="Logo" class="logo">
+                </a>
+            </div>
+            
+            <form id="form">
+                <input type="text" autocomplete="off" id="search" placeholder="Ara" class="search">
+            </form>
+
+            <!-- Kullanıcı Profili -->
+            <div class="user-profile">
+                <i class="bi bi-person-circle"></i>
+                <div class="profile">
+                    <!-- Kullanıcı adını bir link haline getiriyoruz -->
+                    <a href="{{ url_for('profile', username=current_user.username) }}" class="username">{{ current_user.username }}</a>
+
+                    <a href="{{ url_for('logout') }}" class="logout-button">Çıkış Yap</a>
+                </div>
+            </div>
+
+            <aside>
+                <h2>Reklam Alanı</h2>
+                <p>Bu alan, sitenizdeki reklamları göstermek için kullanılabilir.</p>
+                <img src="reklam-resmi.jpg" alt="Reklam" />
+            </aside>
+
+            
+        </header>
+
+        <main id="main">
+            <!-- Film ve Kitap Önerileri -->
+            <div class="image-gallery">
+                <a href="{{ url_for('image_page', image_id=1) }}">
+                    <img src="{{ url_for('static', filename='images/images1.jpg') }}" alt="Film Önerisi" class="main-image">
+                </a>
+                <a href="{{ url_for('image_page', image_id=2) }}">
+                    <img src="{{ url_for('static', filename='images/images2.jpg') }}" alt="Kitap Önerisi" class="main-image">
+                </a>
+                <a href="{{ url_for('image_page', image_id=3) }}">
+                    <img src="{{ url_for('static', filename='images/images3.jpg') }}" alt="Popüler Başlık" class="main-image">
+                </a>     
+            </div>
+        </main>
+
+        <nav class="tab-buttons">
+            <button class="tab-button" onclick="showTab('recommendationTab')">Film Önerileri</button>
+        </nav>
+
+        <div id="recommendationTab" class="tab">
+            <div class="recommendation-list">
+                <!-- Film Önerisi Başlıkları ve Resimleri Buraya Aktarılacak -->
+                <a href="{{ url_for('image_page', image_id=1) }}">
+                    <img src="{{ url_for('static', filename='images/images1.jpg') }}" alt="Film 1" class="recommendation-image">
+                </a>
+                <a href="{{ url_for('image_page', image_id=2) }}">
+                    <img src="{{ url_for('static', filename='images/images2.jpg') }}" alt="Film 2" class="recommendation-image">
+                </a>
+                <a href="{{ url_for('image_page', image_id=3) }}">
+                    <img src="{{ url_for('static', filename='images/images3.jpg') }}" alt="Film 3" class="recommendation-image">
+                </a>
+                
+                 <!-- Yeni Film Resimleri -->
+        <a href="{{ url_for('image_page', image_id=4) }}">
+            <img src="{{ url_for('static', filename='images/images4.jpg') }}" alt="Film 4" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=5) }}">
+            <img src="{{ url_for('static', filename='images/images5.jpg') }}" alt="Film 5" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=6) }}">
+            <img src="{{ url_for('static', filename='images/images6.jpg') }}" alt="Film 6" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=7) }}">
+            <img src="{{ url_for('static', filename='images/images7.jpg') }}" alt="Film 7" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=8) }}">
+            <img src="{{ url_for('static', filename='images/images8.jpg') }}" alt="Film 8" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=9) }}">
+            <img src="{{ url_for('static', filename='images/images9.jpg') }}" alt="Film 9" class="recommendation-image">
+        </a>
+        <a href="{{ url_for('image_page', image_id=10) }}">
+            <img src="{{ url_for('static', filename='images/images10.jpg') }}" alt="Film 10" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=11) }}">
+            <img src="{{ url_for('static', filename='images/images11.jpg') }}" alt="Film 11" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=12) }}">
+            <img src="{{ url_for('static', filename='images/images12.jpg') }}" alt="Film 12" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=13) }}">
+            <img src="{{ url_for('static', filename='images/images13.jpg') }}" alt="Film 13" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=14) }}">
+            <img src="{{ url_for('static', filename='images/images14.jpg') }}" alt="Film 14" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=15) }}">
+            <img src="{{ url_for('static', filename='images/images15.jpg') }}" alt="Film 15" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=16) }}">
+            <img src="{{ url_for('static', filename='images/images16.jpg') }}" alt="Film 16" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=17) }}">
+            <img src="{{ url_for('static', filename='images/images17.jpg') }}" alt="Film 17" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=18) }}">
+            <img src="{{ url_for('static', filename='images/images18.jpg') }}" alt="Film 18" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=19) }}">
+            <img src="{{ url_for('static', filename='images/images19.jpg') }}" alt="Film 19" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=20) }}">
+            <img src="{{ url_for('static', filename='images/images20.jpg') }}" alt="Film 20" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=21) }}">
+            <img src="{{ url_for('static', filename='images/images21.jpg') }}" alt="Film 21" class="recommendationTab">
+        </a>
+        </a>
+        <a href="{{ url_for('image_page', image_id=22) }}">
+            <img src="{{ url_for('static', filename='images/images22.jpg') }}" alt="Film 22" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=23) }}">
+            <img src="{{ url_for('static', filename='images/images23.jpg') }}" alt="Film 23" class="recommendationTab">
+        </a>
+        <a href="{{ url_for('image_page', image_id=24) }}">
+            <img src="{{ url_for('static', filename='images/images24.jpg') }}" alt="Film 24" class="recommendationTab">
+        </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="background-color: #333; color: #fff; padding: 20px 0; text-align: center;">
+        <div class="container">
+            <!-- Sol Kısım: Logo ve Sosyal Medya -->
+            <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                <img src="../static/Sinema, Film Yapım - Logo.png" alt="Film Önerileri Logo" style="width: 100px; margin-bottom: 10px;">
+                <p>Film Önerileri, 2024<br>Tüm hakları saklıdır.</p>
+                <div>
+                    <a href="#" style="margin: 0 10px; color: #fff;"><i class="bi bi-facebook"></i></a>
+                    <a href="#" style="margin: 0 10px; color: #fff;"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.instagram.com/uzkzteamofficial/" target="_blank" style="margin: 0 10px; color: #fff;">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@uzkzTEAM" target="_blank" style="margin: 0 10px; color: #fff;">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+                <p>uzkzteamofficial</p>
+            </div>
+    
+            <!-- Orta ve Sağ Kısımlar: Öneriler -->
+            <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;">
+                <div>
+                    <h4>Kategoriye Göre Öneriler</h4>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Aksiyon</a></li>
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Bilim Kurgu</a></li>
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Gerilim</a></li>
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Korku</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Moduna Göre Öneriler</h4>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Sürükleyici</a></li>
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Romantik Gece</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Platforma Göre Öneriler</h4>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Sinema</a></li>
+                        <li><a href="#" style="color: #fff; text-decoration: none;">Netflix</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../static/script.js"></script>
+
+</body>
+</html>

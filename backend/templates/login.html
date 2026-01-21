@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Giriş Yap</title>
+    <style>
+        body {
+            background-image: url("../static/images/d0ddc00e98d229c27fa44446e2b1b52a.jpg");
+            background-repeat: no-repeat;
+            background-size: 100% 140%;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrap">
+        <div class="login-html">
+            <h1>Giriş Yap</h1>
+            <form method="POST" action="/login" class="login-form">
+                <div class="group">
+                    <label for="username" class="label">Kullanıcı Adı:</label>
+                    <input type="text" name="username" class="input" required>
+                </div>
+                <div class="group">
+                    <label for="password" class="label">Şifre:</label>
+                    <input type="password" name="password" class="input" required>
+                </div>
+                <div class="group">
+                    <button type="submit" class="button">Giriş Yap</button>
+                </div>
+            </form>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul>
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</body>
+</html>
